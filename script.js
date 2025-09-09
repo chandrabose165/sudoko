@@ -1,79 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>9x9 Sudoku Solver</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
-      background-size: 400% 400%;
-      animation: gradientBG 15s ease infinite;
-    }
-
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    h1 { margin-bottom: 20px; }
-
-    .sudoku {
-      display: grid;
-      grid-template-columns: repeat(9, 40px);
-      grid-template-rows: repeat(9, 40px);
-      border: 3px solid #333;
-      background: white;
-      border-radius: 8px;
-      padding: 5px;
-    }
-
-    .sudoku input {
-      width: 38px;
-      height: 38px;
-      font-size: 18px;
-      text-align: center;
-      border: 1px solid #aaa;
-      outline: none;
-    }
-
-    /* Thicker borders for 3x3 blocks */
-    .sudoku input:nth-child(3n+1) { border-left-width: 2px; }
-    .sudoku input:nth-child(-n+9) { border-top-width: 2px; }
-    .sudoku input:nth-child(9n) { border-right-width: 2px; }
-    .sudoku input:nth-last-child(-n+9) { border-bottom-width: 2px; }
-
-    .buttons { margin-top: 15px; }
-    .buttons button {
-      margin: 5px;
-      padding: 8px 12px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      color: white;
-    }
-    .solve { background: #4CAF50; }
-    .clear { background: #f44336; }
-    .highlight { background: #ffcdd2 !important; }
-  </style>
-</head>
-<body>
-  <h1>9x9 Sudoku Solver</h1>
-  <div class="sudoku" id="sudoku-grid"></div>
-  <div class="buttons">
-    <button class="solve" onclick="solveSudoku()">Solve</button>
-    <button class="clear" onclick="clearGrid()">Clear</button>
-  </div>
-
-  <script>
-    const gridElement = document.getElementById("sudoku-grid");
+const gridElement = document.getElementById("sudoku-grid");
     const cells = [];
 
     // Create 9x9 input grid
@@ -202,6 +127,3 @@
         cell.classList.remove("highlight");
       });
     }
-  </script>
-</body>
-</html>
