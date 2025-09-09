@@ -81,9 +81,25 @@
       const input = document.createElement("input");
       input.type = "text";
       input.maxLength = 1;
+
       input.oninput = () => {
-        if (!/^[1-9]$/.test(input.value)) input.value = "";
+        if (!/^[1-9]$/.test(input.value)) {
+          input.value = "";
+        } else {
+          // Jump to next cell if valid input
+          const nextIndex = cells.indexOf(input) + 1;
+          if (nextIndex < 81) cells[nextIndex].focus();
+        }
       };
+
+      // Move back with Backspace on empty box
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && input.value === "") {
+          const prevIndex = cells.indexOf(input) - 1;
+          if (prevIndex >= 0) cells[prevIndex].focus();
+        }
+      });
+
       gridElement.appendChild(input);
       cells.push(input);
     }
@@ -112,12 +128,10 @@
     }
 
     function isValid(board, row, col, num) {
-      // Row + Column check
       for (let i = 0; i < 9; i++) {
         if (board[row][i] === num && i !== col) return false;
         if (board[i][col] === num && i !== row) return false;
       }
-      // 3x3 Subgrid check
       const startRow = Math.floor(row / 3) * 3;
       const startCol = Math.floor(col / 3) * 3;
       for (let i = startRow; i < startRow + 3; i++) {
@@ -129,7 +143,6 @@
     }
 
     function checkInitialValid(board) {
-      // check all non-empty cells for validity
       for (let i = 0; i < 9; i++) {
         for (let j = 0; j < 9; j++) {
           if (board[i][j] !== 0) {
