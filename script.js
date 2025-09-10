@@ -11,13 +11,11 @@ const gridElement = document.getElementById("sudoku-grid");
         if (!/^[1-9]$/.test(input.value)) {
           input.value = "";
         } else {
-          // Jump to next cell if valid input
           const nextIndex = cells.indexOf(input) + 1;
           if (nextIndex < 81) cells[nextIndex].focus();
         }
       };
 
-      // Move back with Backspace on empty box
       input.addEventListener("keydown", (e) => {
         if (e.key === "Backspace" && input.value === "") {
           const prevIndex = cells.indexOf(input) - 1;
@@ -126,4 +124,22 @@ const gridElement = document.getElementById("sudoku-grid");
         cell.value = "";
         cell.classList.remove("highlight");
       });
+    }
+
+    function fillRandomNumbers() {
+      clearGrid();
+      const { board } = getBoard();
+
+      let attempts = 15; // fill ~15 random numbers
+      while (attempts > 0) {
+        const row = Math.floor(Math.random() * 9);
+        const col = Math.floor(Math.random() * 9);
+        const num = Math.floor(Math.random() * 9) + 1;
+
+        if (board[row][col] === 0 && isValid(board, row, col, num)) {
+          board[row][col] = num;
+          cells[row * 9 + col].value = num;
+          attempts--;
+        }
+      }
     }
