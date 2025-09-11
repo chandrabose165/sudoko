@@ -58,26 +58,12 @@ body {
     .random { background: #ff9800; }
     .highlight { background: #ffcdd2 !important;}
     .error { background: #e57373 !important; }
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  margin: 0;
-  background: #f3f6fb;
-}
-
-h1 {
-  margin: 18px 0;
-}
 
 .sudoku {
   display: grid;
   grid-template-columns: repeat(9, 44px);
   grid-gap: 4px;
-  padding: 8px;
+  padding: 8px ;
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
